@@ -1,11 +1,24 @@
 package de.htw.learning_by_questing;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
 public class QuestEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private String title;
     private String module;
     private String status;
     private int xp;
     private String createdBy;
+
+    public QuestEntity() {}   // leerer Konstruktor wird von Hibernate benötigt
 
     public QuestEntity(String title, String module, String status, int xp, String createdBy) {
         this.title = title;
@@ -13,8 +26,10 @@ public class QuestEntity {
         this.status = status;
         this.xp = xp;
         this.createdBy = createdBy;
-        //testvariabe
     }
+
+    public Long getId() {return id;}
+    public void setId(Long id) {this.id = id;}
 
     public String getTitle() {return title;}
     public void setTitle(String title) {this.title = title;}
