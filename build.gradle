@@ -21,6 +21,7 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'   // NEU: JPA/Hibernate (ORM)
 	runtimeOnly 'org.postgresql:postgresql'                                  // NEU: Postgres-Treiber
+	runtimeOnly 'com.h2database:h2'                                          // H2: Datenbank fuer lokal und Tests
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
